@@ -1,0 +1,44 @@
+{
+  "metadata": {
+    "name": "Scribbler Notebook",
+    "language_info": {
+      "name": "JavaScipt",
+      "version": "8.0"
+    }
+  },
+  "jsnbversion": "v0.1",
+  "cells": [
+    {
+      "code": "// Module pattern\nconst Counter = (() => {\n  let count = 0;\n\n  return {\n    increment: () => ++count,\n    decrement: () => --count,\n    getCount: () => count\n  };\n})();\n\nCounter.increment()\nCounter.increment()\nscrib.show(Counter.getCount()); // 2",
+      "status": "[3]<br><span style=\"font-size:8px\">0ms<span></span></span>",
+      "output": "2 <br>",
+      "type": "code"
+    },
+    {
+      "code": "// Revealing module pattern\nconst User = (() => {\n  let name = \"Guest\";\n\n  function setName(newName) { name = newName; }\n  function getName() { return name; }\n\n  return { setName, getName };\n})();\n\nUser.setName(\"Shubham\");\nscrib.show(User.getName()); // Shubham\n",
+      "status": "[4]<br><span style=\"font-size:8px\">0ms<span></span></span>",
+      "output": "Shubham <br>",
+      "type": "code"
+    },
+    {
+      "code": "// Factory pattern\nfunction UserFactory(type) {\n  switch (type) {\n    case \"admin\": return { role: \"Admin\", permissions: [\"read\", \"write\", \"delete\"] };\n    case \"guest\": return { role: \"Guest\", permissions: [\"read\"] };\n    default: return { role: \"User\", permissions: [\"read\", \"write\"] };\n  }\n}\n\nscrib.show(UserFactory(\"admin\"));",
+      "status": "[5]<br><span style=\"font-size:8px\">1ms<span></span></span>",
+      "output": "{\n  \"role\": \"Admin\",\n  \"permissions\": [\n    \"read\",\n    \"write\",\n    \"delete\"\n  ]\n} <br>",
+      "type": "code"
+    },
+    {
+      "code": "// Strategy pattern\nconst strategies = {\n  add: (a, b) => a + b,\n  multiply: (a, b) => a * b\n};\n\nfunction execute(strategy, a, b) {\n  return strategies[strategy](a, b);\n}\n\nscrib.show(execute(\"add\", 2, 3)); // 5\nscrib.show(execute(\"multiply\", 2, 3)); // 6\n",
+      "status": "[6]<br><span style=\"font-size:8px\">0ms<span></span></span>",
+      "output": "5 <br>6 <br>",
+      "type": "code"
+    },
+    {
+      "code": "// Proxy Pattern\nconst user = { name: \"Shubham\", age: 25 };\n\nconst proxy = new Proxy(user, {\n  get: (target, prop) => prop in target ? target[prop] : \"Not Found\",\n  set: (target, prop, value) => {\n    if (prop === \"age\" && value < 0) throw new Error(\"Age must be positive\");\n    target[prop] = value;\n    return true;\n  }\n});\n\nscrib.show(proxy.name); // Shubham\nproxy.age = 30;          // ✅ works\n// proxy.age = -5;       // ❌ throws error\n",
+      "status": "[-]",
+      "output": "Shubham <br><p class=\"error\">Age must be positive</p>",
+      "type": "code"
+    }
+  ],
+  "source": "https://github.com/gopi-suvanam/scribbler",
+  "run_on_load": false
+}
